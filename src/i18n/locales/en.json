@@ -95,40 +95,58 @@
   },
   "payments": {
     "title": "Choose Your Plan",
-    "free": {
-      "name": "Free",
-      "price": "৳0",
-      "features": [
-        "1 Website",
-        "Basic Templates",
-        "Community Support"
-      ]
-    },
-    "basic": {
-      "name": "Basic",
-      "price": "৳500/month",
-      "features": [
-        "5 Websites",
-        "All Templates",
-        "Custom Domain",
-        "Email Support"
-      ]
-    },
-    "pro": {
-      "name": "Pro",
-      "price": "৳2000/month",
-      "features": [
-        "Unlimited Websites",
-        "Priority Support",
-        "Advanced AI Features",
-        "White Label"
-      ]
+    "description": "Select the perfect plan for your business needs",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "price": "$0/month",
+        "features": {
+          "0": "5 commands/day",
+          "1": "Basic AI Model",
+          "2": "Basic Templates",
+          "3": "Community Support"
+        }
+      },
+      "basic": {
+        "name": "Basic",
+        "price": "$5/month",
+        "features": {
+          "0": "50 commands/day",
+          "1": "Standard AI Model",
+          "2": "All Templates",
+          "3": "Priority Support",
+          "4": "Custom Domain"
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "$20/month",
+        "features": {
+          "0": "Unlimited commands",
+          "1": "Pro AI Model",
+          "2": "Premium Templates",
+          "3": "24/7 Support",
+          "4": "Custom Domain",
+          "5": "Advanced Analytics"
+        }
+      }
     },
     "subscribe": "Subscribe"
   },
   "footer": {
     "poweredBy": "Powered by engineersTech",
     "rights": "All rights reserved"
+  },
+  "promptBuilder": {
+    "title": "Advanced Prompt Builder",
+    "description": "Describe your app in natural language and watch it come to life",
+    "placeholder": "Describe the application you want to build...",
+    "send": "Generate",
+    "aiResponse": "I understand! I'll help you build that application. Let me start generating the components...",
+    "selectModel": "Select AI Model",
+    "creditsUsed": "credits used today",
+    "creditLimitReached": "Daily credit limit reached! Upgrade to continue.",
+    "upgradePrompt": "Daily limit reached. Upgrade your plan to continue building."
   },
   "common": {
     "loading": "Loading...",
@@ -137,6 +155,11 @@
     "cancel": "Cancel",
     "save": "Save",
     "delete": "Delete",
-    "confirm": "Confirm"
+    "confirm": "Confirm",
+    "theme": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    }
   }
 }

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { LanguageToggle } from "./LanguageToggle";
+import { ThemeToggle } from "./ThemeToggle";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -46,6 +47,7 @@ export const Navbar = () => {
 
           {/* Right Side */}
           <div className="flex items-center space-x-2">
+            <ThemeToggle />
             <LanguageToggle />
             <Link to="/login" className="hidden md:block">
               <Button variant="outline" className="transition-base hover:border-primary/50">

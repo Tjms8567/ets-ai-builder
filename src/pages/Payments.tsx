@@ -9,22 +9,43 @@ export default function Payments() {
 
   const plans = [
     {
-      name: t('payments.free.name'),
-      price: t('payments.free.price'),
-      features: t('payments.free.features', { returnObjects: true }) as string[],
+      name: t('payments.plans.free.name'),
+      price: t('payments.plans.free.price'),
+      features: [
+        t('payments.plans.free.features.0'),
+        t('payments.plans.free.features.1'),
+        t('payments.plans.free.features.2'),
+        t('payments.plans.free.features.3'),
+      ],
       popular: false,
+      aiModel: 'google/gemini-2.5-flash-lite',
     },
     {
-      name: t('payments.basic.name'),
-      price: t('payments.basic.price'),
-      features: t('payments.basic.features', { returnObjects: true }) as string[],
+      name: t('payments.plans.basic.name'),
+      price: t('payments.plans.basic.price'),
+      features: [
+        t('payments.plans.basic.features.0'),
+        t('payments.plans.basic.features.1'),
+        t('payments.plans.basic.features.2'),
+        t('payments.plans.basic.features.3'),
+        t('payments.plans.basic.features.4'),
+      ],
       popular: true,
+      aiModel: 'google/gemini-2.5-flash',
     },
     {
-      name: t('payments.pro.name'),
-      price: t('payments.pro.price'),
-      features: t('payments.pro.features', { returnObjects: true }) as string[],
+      name: t('payments.plans.pro.name'),
+      price: t('payments.plans.pro.price'),
+      features: [
+        t('payments.plans.pro.features.0'),
+        t('payments.plans.pro.features.1'),
+        t('payments.plans.pro.features.2'),
+        t('payments.plans.pro.features.3'),
+        t('payments.plans.pro.features.4'),
+        t('payments.plans.pro.features.5'),
+      ],
       popular: false,
+      aiModel: 'google/gemini-2.5-pro',
     },
   ];
 
@@ -41,7 +62,7 @@ export default function Payments() {
               {t('payments.title')}
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Choose the perfect plan for your business needs
+              {t('payments.description')}
             </p>
           </motion.div>
         </div>
