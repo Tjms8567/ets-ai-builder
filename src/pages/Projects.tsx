@@ -28,20 +28,27 @@ export default function Projects() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 py-12">
+    <div className="min-h-screen gradient-mesh py-12">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between mb-8">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4"
+        >
           <div>
-            <h1 className="text-4xl font-bold mb-2">{t('projects.title')}</h1>
+            <h1 className="text-4xl font-bold mb-2 text-gradient-primary">{t('projects.title')}</h1>
             <p className="text-muted-foreground">Manage all your websites in one place</p>
           </div>
           <Link to="/wizard">
-            <Button className="gradient-primary text-white hover-lift">
-              <Plus className="h-4 w-4 mr-2" />
-              New Project
+            <Button className="gradient-primary text-white hover-lift hover-glow relative group overflow-hidden">
+              <span className="relative z-10 flex items-center">
+                <Plus className="h-4 w-4 mr-2" />
+                New Project
+              </span>
+              <div className="absolute inset-0 bg-gradient-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </Button>
           </Link>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, index) => (
@@ -49,47 +56,50 @@ export default function Projects() {
               key={project.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: index * 0.1 }}
+              transition={{ duration: 0.3, delay: index * 0.1, ease: [0.25, 0.1, 0.25, 1] }}
             >
-              <Card className="overflow-hidden hover-lift shadow-card border-2 hover:border-primary/50">
-                <div className="relative h-48 overflow-hidden">
-                  <img
+              <Card className="group overflow-hidden hover-lift bg-card/50 backdrop-blur border border-border/50 hover:border-primary/50 transition-all">
+                <div className="relative h-48 overflow-hidden bg-muted">
+                  <motion.img
                     src={project.thumbnail}
                     alt={project.name}
-                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+                    className="w-full h-full object-cover"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.4 }}
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="absolute top-3 right-3">
                     <Badge
                       variant={project.status === 'deployed' ? 'default' : 'secondary'}
-                      className={project.status === 'deployed' ? 'bg-primary' : ''}
+                      className={`${project.status === 'deployed' ? 'bg-primary shadow-glow-primary' : 'glass'} backdrop-blur`}
                     >
                       {t(`projects.status.${project.status}`)}
                     </Badge>
                   </div>
                 </div>
                 <CardHeader>
-                  <CardTitle>{project.name}</CardTitle>
+                  <CardTitle className="group-hover:text-primary transition-colors">{project.name}</CardTitle>
                   <CardDescription>Updated {project.lastUpdated}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
-                    <Button size="sm" variant="outline" className="flex-1">
+                    <Button size="sm" variant="outline" className="flex-1 hover:border-primary/50 transition-fast">
                       <Edit className="h-3 w-3 mr-1" />
                       {t('projects.actions.edit')}
                     </Button>
-                    <Button size="sm" variant="outline" className="flex-1">
+                    <Button size="sm" variant="outline" className="flex-1 hover:border-primary/50 transition-fast">
                       <Rocket className="h-3 w-3 mr-1" />
                       {t('projects.actions.deploy')}
                     </Button>
-                    <Button size="sm" variant="outline">
+                    <Button size="sm" variant="outline" className="hover:border-primary/50 transition-fast">
                       <Github className="h-3 w-3 mr-1" />
                       GitHub
                     </Button>
-                    <Button size="sm" variant="outline">
+                    <Button size="sm" variant="outline" className="hover:border-primary/50 transition-fast">
                       <Users className="h-3 w-3 mr-1" />
                       Share
                     </Button>
-                    <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive">
+                    <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive hover:bg-destructive/10 transition-fast">
                       <Trash2 className="h-3 w-3" />
                     </Button>
                   </div>

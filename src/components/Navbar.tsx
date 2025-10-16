@@ -19,15 +19,15 @@ export const Navbar = () => {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <nav className="sticky top-0 z-50 w-full border-b border-border/40 glass">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 hover-scale">
-            <div className="flex items-center justify-center w-10 h-10 rounded-lg gradient-primary shadow-glow">
+          <Link to="/" className="group flex items-center space-x-2">
+            <div className="flex items-center justify-center w-10 h-10 rounded-xl gradient-primary shadow-glow-primary group-hover:shadow-glow-accent transition-all duration-300 group-hover:scale-105">
               <span className="text-white font-bold text-xl">eT</span>
             </div>
-            <span className="text-xl font-bold bg-clip-text text-transparent gradient-hero">
+            <span className="text-xl font-bold text-gradient-primary group-hover:text-gradient-accent transition-all">
               eT'sAi
             </span>
           </Link>
@@ -36,8 +36,9 @@ export const Navbar = () => {
           <div className="hidden md:flex items-center space-x-1">
             {navLinks.map((link) => (
               <Link key={link.to} to={link.to}>
-                <Button variant="ghost" className="transition-smooth hover:bg-primary/10">
+                <Button variant="ghost" className="transition-fast hover:bg-primary/10 hover:text-primary relative group">
                   {link.label}
+                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
                 </Button>
               </Link>
             ))}
@@ -47,13 +48,14 @@ export const Navbar = () => {
           <div className="flex items-center space-x-2">
             <LanguageToggle />
             <Link to="/login" className="hidden md:block">
-              <Button variant="outline" className="transition-smooth">
+              <Button variant="outline" className="transition-base hover:border-primary/50">
                 {t('nav.login')}
               </Button>
             </Link>
             <Link to="/signup" className="hidden md:block">
-              <Button className="gradient-primary text-white hover-lift">
-                {t('nav.signup')}
+              <Button className="gradient-primary text-white hover-lift hover-glow relative overflow-hidden group">
+                <span className="relative z-10">{t('nav.signup')}</span>
+                <div className="absolute inset-0 bg-gradient-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </Button>
             </Link>
 
