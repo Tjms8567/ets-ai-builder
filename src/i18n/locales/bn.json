@@ -1,0 +1,142 @@
+{
+  "nav": {
+    "dashboard": "ড্যাশবোর্ড",
+    "templates": "টেমপ্লেট",
+    "projects": "আমার প্রকল্প",
+    "integrations": "ইন্টিগ্রেশন",
+    "payments": "মূল্য",
+    "login": "লগইন",
+    "signup": "সাইন আপ",
+    "logout": "লগআউট",
+    "profile": "প্রোফাইল"
+  },
+  "hero": {
+    "title": "মিনিটের মধ্যে আপনার ব্যবসা ওয়েবসাইট তৈরি করুন",
+    "subtitle": "কোন কোডিং লাগবে না!",
+    "description": "বাংলাদেশী উদ্যোক্তাদের জন্য নিখুঁত। এআই-চালিত টুল দিয়ে চমৎকার ওয়েবসাইট তৈরি করুন।",
+    "cta": "বিনামূল্যে শুরু করুন"
+  },
+  "dashboard": {
+    "welcome": "eT'sAi-তে স্বাগতম",
+    "startTemplate": "টেমপ্লেট দিয়ে শুরু করুন",
+    "startTemplateDesc": "পূর্ব-ডিজাইন করা টেমপ্লেট থেকে বেছে নিন",
+    "customWizard": "কাস্টম বিল্ড উইজার্ড",
+    "customWizardDesc": "ধাপে ধাপে গাইডেড সেটআপ",
+    "myProjects": "আমার প্রকল্প",
+    "myProjectsDesc": "আপনার ওয়েবসাইট দেখুন এবং পরিচালনা করুন",
+    "advancedPrompt": "অ্যাডভান্সড প্রম্পট মোড",
+    "advancedPromptDesc": "AI প্রম্পট দিয়ে সম্পূর্ণ নিয়ন্ত্রণ"
+  },
+  "wizard": {
+    "title": "আপনার ওয়েবসাইট তৈরি করুন",
+    "step1": "ব্যবসার ধরন",
+    "step2": "বৈশিষ্ট্য",
+    "step3": "ডিজাইন",
+    "step4": "বিষয়বস্তু",
+    "next": "পরবর্তী",
+    "back": "পূর্ববর্তী",
+    "generate": "ওয়েবসাইট তৈরি করুন",
+    "businessTypes": {
+      "ecommerce": "ই-কমার্স স্টোর",
+      "restaurant": "রেস্তোরাঁ",
+      "portfolio": "পোর্টফোলিও",
+      "blog": "ব্লগ",
+      "service": "সেবা ব্যবসা",
+      "education": "শিক্ষা"
+    },
+    "features": {
+      "products": "পণ্য ক্যাটালগ",
+      "cart": "শপিং কার্ট",
+      "auth": "গ্রাহক লগইন",
+      "payments": "অনলাইন পেমেন্ট",
+      "booking": "অ্যাপয়েন্টমেন্ট বুকিং",
+      "blog": "ব্লগ বিভাগ",
+      "gallery": "ছবির গ্যালারি",
+      "contact": "যোগাযোগ ফর্ম"
+    },
+    "design": {
+      "chooseTheme": "আপনার থিম বেছে নিন",
+      "colors": "ব্র্যান্ড রঙ"
+    },
+    "content": {
+      "businessName": "ব্যবসার নাম",
+      "description": "ব্যবসার বিবরণ",
+      "uploadImages": "ছবি আপলোড করুন",
+      "autoTranslate": "বাংলায় স্বয়ংক্রিয় অনুবাদ"
+    }
+  },
+  "projects": {
+    "title": "আমার প্রকল্প",
+    "status": {
+      "draft": "খসড়া",
+      "deployed": "স্থাপন করা"
+    },
+    "actions": {
+      "edit": "সম্পাদনা",
+      "deploy": "স্থাপন করুন",
+      "github": "GitHub-এ সংরক্ষণ করুন",
+      "collaborate": "সহযোগিতা করুন",
+      "delete": "মুছুন"
+    }
+  },
+  "integrations": {
+    "title": "ইন্টিগ্রেশন",
+    "supabase": "Supabase ডাটাবেস",
+    "github": "GitHub",
+    "vercel": "Vercel স্থাপনা",
+    "openai": "OpenAI",
+    "stripe": "Stripe পেমেন্ট",
+    "sslcommerz": "SSL Commerz",
+    "twilio": "Twilio SMS",
+    "google": "Google OAuth",
+    "connect": "সংযোগ করুন",
+    "connected": "সংযুক্ত",
+    "configure": "কনফিগার করুন"
+  },
+  "payments": {
+    "title": "আপনার প্ল্যান বেছে নিন",
+    "free": {
+      "name": "বিনামূল্যে",
+      "price": "৳০",
+      "features": [
+        "১টি ওয়েবসাইট",
+        "মৌলিক টেমপ্লেট",
+        "কমিউনিটি সাপোর্ট"
+      ]
+    },
+    "basic": {
+      "name": "বেসিক",
+      "price": "৳৫০০/মাস",
+      "features": [
+        "৫টি ওয়েবসাইট",
+        "সব টেমপ্লেট",
+        "কাস্টম ডোমেইন",
+        "ইমেইল সাপোর্ট"
+      ]
+    },
+    "pro": {
+      "name": "প্রো",
+      "price": "৳২০০০/মাস",
+      "features": [
+        "সীমাহীন ওয়েবসাইট",
+        "অগ্রাধিকার সাপোর্ট",
+        "অ্যাডভান্সড AI বৈশিষ্ট্য",
+        "হোয়াইট লেবেল"
+      ]
+    },
+    "subscribe": "সাবস্ক্রাইব করুন"
+  },
+  "footer": {
+    "poweredBy": "engineersTech দ্বারা চালিত",
+    "rights": "সর্বস্বত্ব সংরক্ষিত"
+  },
+  "common": {
+    "loading": "লোড হচ্ছে...",
+    "error": "ত্রুটি",
+    "success": "সফল",
+    "cancel": "বাতিল",
+    "save": "সংরক্ষণ",
+    "delete": "মুছুন",
+    "confirm": "নিশ্চিত করুন"
+  }
+}

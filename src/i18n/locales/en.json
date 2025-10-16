@@ -1,0 +1,142 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "templates": "Templates",
+    "projects": "My Projects",
+    "integrations": "Integrations",
+    "payments": "Pricing",
+    "login": "Login",
+    "signup": "Sign Up",
+    "logout": "Logout",
+    "profile": "Profile"
+  },
+  "hero": {
+    "title": "Build Your Business Website in Minutes",
+    "subtitle": "No Coding Needed!",
+    "description": "Perfect for Bangladeshi entrepreneurs. Create stunning websites with AI-powered tools.",
+    "cta": "Start Building Free"
+  },
+  "dashboard": {
+    "welcome": "Welcome to eT'sAi",
+    "startTemplate": "Start with Template",
+    "startTemplateDesc": "Choose from pre-designed templates",
+    "customWizard": "Custom Build Wizard",
+    "customWizardDesc": "Step-by-step guided setup",
+    "myProjects": "My Projects",
+    "myProjectsDesc": "View and manage your websites",
+    "advancedPrompt": "Advanced Prompt Mode",
+    "advancedPromptDesc": "Full control with AI prompts"
+  },
+  "wizard": {
+    "title": "Build Your Website",
+    "step1": "Business Type",
+    "step2": "Features",
+    "step3": "Design",
+    "step4": "Content",
+    "next": "Next",
+    "back": "Back",
+    "generate": "Generate Website",
+    "businessTypes": {
+      "ecommerce": "E-commerce Store",
+      "restaurant": "Restaurant",
+      "portfolio": "Portfolio",
+      "blog": "Blog",
+      "service": "Service Business",
+      "education": "Education"
+    },
+    "features": {
+      "products": "Product Catalog",
+      "cart": "Shopping Cart",
+      "auth": "Customer Login",
+      "payments": "Online Payments",
+      "booking": "Appointment Booking",
+      "blog": "Blog Section",
+      "gallery": "Image Gallery",
+      "contact": "Contact Form"
+    },
+    "design": {
+      "chooseTheme": "Choose Your Theme",
+      "colors": "Brand Colors"
+    },
+    "content": {
+      "businessName": "Business Name",
+      "description": "Business Description",
+      "uploadImages": "Upload Images",
+      "autoTranslate": "Auto-translate to Bengali"
+    }
+  },
+  "projects": {
+    "title": "My Projects",
+    "status": {
+      "draft": "Draft",
+      "deployed": "Deployed"
+    },
+    "actions": {
+      "edit": "Edit",
+      "deploy": "Deploy",
+      "github": "Save to GitHub",
+      "collaborate": "Collaborate",
+      "delete": "Delete"
+    }
+  },
+  "integrations": {
+    "title": "Integrations",
+    "supabase": "Supabase Database",
+    "github": "GitHub",
+    "vercel": "Vercel Deployment",
+    "openai": "OpenAI",
+    "stripe": "Stripe Payments",
+    "sslcommerz": "SSL Commerz",
+    "twilio": "Twilio SMS",
+    "google": "Google OAuth",
+    "connect": "Connect",
+    "connected": "Connected",
+    "configure": "Configure"
+  },
+  "payments": {
+    "title": "Choose Your Plan",
+    "free": {
+      "name": "Free",
+      "price": "৳0",
+      "features": [
+        "1 Website",
+        "Basic Templates",
+        "Community Support"
+      ]
+    },
+    "basic": {
+      "name": "Basic",
+      "price": "৳500/month",
+      "features": [
+        "5 Websites",
+        "All Templates",
+        "Custom Domain",
+        "Email Support"
+      ]
+    },
+    "pro": {
+      "name": "Pro",
+      "price": "৳2000/month",
+      "features": [
+        "Unlimited Websites",
+        "Priority Support",
+        "Advanced AI Features",
+        "White Label"
+      ]
+    },
+    "subscribe": "Subscribe"
+  },
+  "footer": {
+    "poweredBy": "Powered by engineersTech",
+    "rights": "All rights reserved"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "confirm": "Confirm"
+  }
+}
