@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,11 +12,20 @@ import { toast } from "sonner";
 
 export default function PromptBuilder() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [prompt, setPrompt] = useState("");
   const [chatHistory, setChatHistory] = useState<Array<{ role: 'user' | 'assistant', content: string }>>([]);
   const [selectedModel, setSelectedModel] = useState("google/gemini-2.5-flash-lite");
   const [creditsUsed, setCreditsUsed] = useState(0);
   const [dailyLimit] = useState(5); // Free tier limit
+
+  // Pre-fill prompt from navigation state (from Solutions page)
+  useEffect(() => {
+    if (location.state?.initialPrompt) {
+      setPrompt(location.state.initialPrompt);
+    }
+  }, [location.state]);
 
   const aiModels = [
     { 

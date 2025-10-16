@@ -15,6 +15,7 @@ import PromptBuilder from "./pages/PromptBuilder";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Templates from "./pages/Templates";
+import Solutions from "./pages/Solutions";
 import NotFound from "./pages/NotFound";
 import "./i18n";
 
@@ -40,6 +41,7 @@ const App = () => (
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Signup />} />
                 <Route path="/templates" element={<Templates />} />
+                <Route path="/solutions" element={<Solutions />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </main>

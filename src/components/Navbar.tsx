@@ -14,6 +14,7 @@ export const Navbar = () => {
   const navLinks = [
     { to: "/", label: t('nav.dashboard') },
     { to: "/templates", label: t('nav.templates') },
+    { to: "/solutions", label: t('nav.solutions') },
     { to: "/projects", label: t('nav.projects') },
     { to: "/integrations", label: t('nav.integrations') },
     { to: "/payments", label: t('nav.payments') },
