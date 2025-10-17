@@ -1,73 +1,241 @@
-# Welcome to your Lovable project
+# eT'sAi Backend
 
-## Project info
+A comprehensive Node.js/Express backend for eT'sAi no-code website builder with TypeScript, Supabase, GitHub API, Vercel, AI APIs, and payment integrations.
 
-**URL**: https://lovable.dev/projects/e30e4db5-1f25-4448-9947-1aa6ae30e304
+## Features
 
-## How can I edit this code?
+- 🔐 **Authentication**: JWT-based auth with Supabase integration
+- 🤖 **AI Code Generation**: OpenAI GPT-3.5/GPT-4 powered website generation
+- 🐙 **GitHub Integration**: Automatic repository creation and code commits
+- 🚀 **Vercel Deployment**: One-click deployment to Vercel
+- 💳 **Bilingual Payments**: Stripe (USD) and SSL Commerz (BDT) support
+- 🌐 **Bilingual Support**: English and Bengali language support
+- 📊 **Usage Tracking**: AI usage limits and monitoring
+- 🛡️ **Security**: Rate limiting, CORS, helmet, input validation
+- 📝 **Logging**: Winston-based structured logging
+- 🧪 **Testing**: Jest test suite with comprehensive coverage
 
-There are several ways of editing your application.
+## Tech Stack
 
-**Use Lovable**
+- **Runtime**: Node.js with TypeScript
+- **Framework**: Express.js
+- **Database**: Supabase (PostgreSQL)
+- **Authentication**: JWT + Supabase Auth
+- **AI**: OpenAI GPT-3.5/GPT-4
+- **GitHub**: Octokit
+- **Deployment**: Vercel
+- **Payments**: Stripe + SSL Commerz
+- **Logging**: Winston
+- **Testing**: Jest + Supertest
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/e30e4db5-1f25-4448-9947-1aa6ae30e304) and start prompting.
+## Prerequisites
 
-Changes made via Lovable will be committed automatically to this repo.
+- Node.js 18+ 
+- npm or yarn
+- Supabase account
+- GitHub account with personal access token
+- Vercel account
+- OpenAI API key
+- Stripe account (for USD payments)
+- SSL Commerz account (for BDT payments)
 
-**Use your preferred IDE**
+## Installation
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd etsai-backend
+```
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+2. Install dependencies:
+```bash
+npm install
+```
 
-Follow these steps:
+3. Create environment file:
+```bash
+cp .env.example .env
+```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+4. Configure environment variables in `.env`:
+```env
+# Server Configuration
+PORT=3000
+NODE_ENV=development
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# Supabase
+SUPABASE_URL=your_supabase_project_url
+SUPABASE_ANON_KEY=your_supabase_anon_key
 
-# Step 3: Install the necessary dependencies.
-npm i
+# GitHub
+GITHUB_TOKEN=your_github_personal_access_token
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Vercel 
+VERCEL_TOKEN=your_vercel_api_token
+
+# AI APIs
+OPENAI_API_KEY=your_openai_api_key
+
+# Payments
+STRIPE_SECRET_KEY=your_stripe_secret_key
+STRIPE_WEBHOOK_SECRET=your_stripe_webhook_secret
+SSL_COMMERZ_STORE_ID=your_ssl_commerz_store_id
+SSL_COMMERZ_STORE_PASS=your_ssl_commerz_store_password
+SSL_COMMERZ_SANDBOX=true
+
+# JWT
+JWT_SECRET=your_jwt_secret_key
+
+# Rate Limiting
+RATE_LIMIT_WINDOW_MS=900000
+RATE_LIMIT_MAX_REQUESTS=100
+```
+
+5. Set up the database:
+```bash
+# Run the SQL schema in your Supabase SQL editor
+# See database/schema.sql
+```
+
+## Development
+
+Start the development server:
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The server will start on `http://localhost:3000`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Building
 
-**Use GitHub Codespaces**
+Build the project:
+```bash
+npm run build
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Start production server:
+```bash
+npm start
+```
 
-## What technologies are used for this project?
+## Testing
 
-This project is built with:
+Run tests:
+```bash
+npm test
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Run tests in watch mode:
+```bash
+npm run test:watch
+```
 
-## How can I deploy this project?
+## API Endpoints
 
-Simply open [Lovable](https://lovable.dev/projects/e30e4db5-1f25-4448-9947-1aa6ae30e304) and click on Share -> Publish.
+### Authentication
+- `POST /api/auth/signup` - User registration
+- `POST /api/auth/login` - User login
+- `POST /api/auth/oauth/google` - Google OAuth login
+- `GET /api/auth/me` - Get current user profile
 
-## Can I connect a custom domain to my Lovable project?
+### AI Generation
+- `POST /api/generate` - Generate website code
+- `GET /api/generate/projects` - Get user projects
+- `GET /api/generate/projects/:id` - Get specific project
+- `POST /api/generate/regenerate` - Regenerate project code
 
-Yes, you can!
+### GitHub Integration
+- `POST /api/github/create-repo` - Create GitHub repository
+- `GET /api/github/repos` - Get user repositories
+- `DELETE /api/github/repos/:projectId` - Delete repository
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+### Vercel Deployment
+- `POST /api/deploy` - Deploy project to Vercel
+- `GET /api/deploy/projects` - Get deployed projects
+- `GET /api/deploy/projects/:id/status` - Get deployment status
+- `DELETE /api/deploy/projects/:id` - Remove deployment
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+### Payments
+- `GET /api/payments/pricing` - Get pricing information
+- `POST /api/payments/subscribe` - Create payment session
+- `POST /api/payments/stripe-webhook` - Stripe webhook
+- `POST /api/payments/ssl-callback` - SSL Commerz callback
+
+### Health
+- `GET /api/health` - Basic health check
+- `GET /api/health/detailed` - Detailed health check
+
+## Database Schema
+
+The application uses the following main tables:
+
+- **users**: User accounts and subscription information
+- **projects**: Generated website projects
+- **ai_usage**: AI usage tracking and billing
+- **payment_transactions**: Payment history and records
+
+See `database/schema.sql` for the complete schema.
+
+## Bilingual Support
+
+The API supports both English and Bengali languages. Language preference can be set via:
+- Query parameter: `?lang=bn`
+- Accept-Language header
+- User profile setting
+
+All responses include both English and Bengali messages.
+
+## Rate Limiting
+
+The API implements rate limiting:
+- 100 requests per 15 minutes per IP (configurable)
+- Different limits for different endpoints
+- Bilingual error messages for rate limit exceeded
+
+## Error Handling
+
+Comprehensive error handling with:
+- Validation errors
+- Authentication errors
+- Business logic errors
+- External service errors
+- Bilingual error messages
+- Structured error responses
+
+## Logging
+
+Structured logging with Winston:
+- Error logs: `logs/error.log`
+- Combined logs: `logs/combined.log`
+- Console output in development
+- JSON format in production
+
+## Security
+
+Security measures include:
+- Helmet for security headers
+- CORS configuration
+- Rate limiting
+- Input validation with Joi
+- JWT token authentication
+- Environment variable protection
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests for new features
+5. Ensure all tests pass
+6. Submit a pull request
+
+## License
+
+MIT License - see LICENSE file for details
+
+## Support
+
+For support and questions:
+- Email: support@etsai.com
+- Documentation: [docs.etsai.com](https://docs.etsai.com)
+- Issues: GitHub Issues
